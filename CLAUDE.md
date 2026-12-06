@@ -21,6 +21,7 @@
 | 読むだけの情報 | 枠なし。`text-caption text-ink-60`（ラベル）＋`text-body-m font-medium`（値） |
 | 選択済み | `bg-lime-100 border-2 border-green-700` |
 | 評価（星だけ） | 星（`text-star`、空は `text-line`）＋平均（ラベルは付けない）。小さく。**店名・住所のすぐ下**に置く |
+| 称号（詳細の店名の横だけ） | `h-7 px-2.5 inline-flex items-center gap-1 rounded-pill bg-lime-100 text-caption font-bold text-green-700`＋葉のSVG＋「三葉」（`badge.md`）。点数は出さない |
 | 評価がない | 「ー」。0% も 星0.0 も出さない |
 | 余白 | SP画面 24 / PC画面 40 / カード 20 / 箱 16 / 行 12。**上下左右は同じ値** |
 
@@ -39,7 +40,7 @@
 ## 読む順番（タスク別）
 - **評価まわり（必ず先に）**: `components/evaluation.md`
 - **一覧・検索結果**: `components/card.md` → `rating.md` → `tag.md` → `calendar.md`
-- **詳細ページ**: `components/rating.md` → `field.md`（お店のアピールは表示欄）→ `button.md`
+- **詳細ページ**: `components/rating.md` → `badge.md` → `badge.md` → `field.md`（お店のアピールは表示欄）→ `button.md`
 - **予約フォーム・確認**: `components/field.md` → `option.md` → `calendar.md` → `button.md`
 - **評価の回答**: `components/option.md` → `button.md`
 - **ナビ**: `components/tabbar.md`
