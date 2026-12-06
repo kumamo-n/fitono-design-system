@@ -26,7 +26,6 @@
     <a class="nav-a" href="#tag">タグ</a>
     <a class="nav-a" href="#card">カード</a>
     <a class="nav-a" href="#metrics">評価指標の定義</a>
-    <a class="nav-a" href="#result">身体の変化（リング）</a>
     <a class="nav-a" href="#rating">総合満足度（星）</a>
     <a class="nav-a" href="#calendar">予約カレンダー</a>
     <a class="nav-a" href="#tabbar">タブバー</a>
@@ -44,7 +43,7 @@
   <h1 class="text-heading-xl font-bold mt-1">Fitono Design System</h1>
   <p class="lead mt-3">「施術のあと、身体は良くなったのか」を、迷わず比べられるようにするための、色・書体・余白・部品のルールです。Figmaの「デザインの土台」と同じ値を、そのままコードのトークンにしています。</p>
   <ul class="grid sm:grid-cols-3 gap-3 text-body-s">
-    <li class="box !p-4"><b class="block">1. 身体の変化を主役にする</b>身体の変化（総合点のリング）を主に、総合満足度（星）を補助に。2つは別の指標として見せる。おすすめ順は、身体の変化の点が高い順。</li>
+    <li class="box !p-4"><b class="block">1. 評価は星だけ見せる</b>身体の変化は画面に出さず、おすすめ順の並びにだけ使います。数字が減ると、お店を比べやすくなります。</li>
     <li class="box !p-4"><b class="block">2. 操作は1つに絞る</b>オレンジは「次に押すボタン」だけ。他の色で目立たせない。</li>
     <li class="box !p-4"><b class="block">3. 入力と表示を見分ける</b>入力できる所だけ、枠のある欄にする。</li>
   </ul>
@@ -99,7 +98,7 @@
     <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Number/M 24 Bold</span><span class="text-number-m font-bold">95%</span><code class="text-caption text-ink-60 ml-auto">text-number-m font-bold</code></div>
     <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Button 16 Bold</span><span class="text-button font-bold">予約する</span><code class="text-caption text-ink-60 ml-auto">text-button font-bold</code></div>
   </div>
-  <p class="text-body-s text-ink-60 mt-4">最小は11px（補足のみ）。本文は15px以上。好転回答率の数字は大きく太く。総合満足度（星）は小さく、補助にします。</p>
+  <p class="text-body-s text-ink-60 mt-4">最小は11px（補足のみ）。本文は15px以上。総合満足度（星）は小さく、補助にします。</p>
 </section>
 
 <!-- SPACE -->
@@ -199,36 +198,32 @@
 <!-- METRICS -->
 <section id="metrics" class="sec">
   <h2 class="h2">評価指標の定義</h2>
-  <p class="lead">Fitono の評価は、独立した2つの指標です。片方からもう片方を算出しません。身体の変化が主要な判断指標、総合満足度は補助です。</p>
+  <p class="lead">画面に出す評価は、星（総合満足度）だけです。身体の変化（施術7日後の回答）は画面に出さず、一覧の「おすすめ順」（良くなった割合が高い順）にだけ使います。</p>
   <div class="box overflow-x-auto"><table class="w-full text-body-s min-w-[560px]">
-    <thead class="text-left text-ink-60"><tr><th class="py-2 pr-4"></th><th class="pr-4 text-green-700">身体の変化（主）</th><th>総合満足度（補助）</th></tr></thead>
+    <thead class="text-left text-ink-60"><tr><th class="py-2 pr-4"></th><th class="pr-4">総合満足度（星）</th><th>身体の変化（非表示）</th></tr></thead>
     <tbody class="divide-y divide-line align-top">
-      <tr><td class="py-2 pr-4 text-ink-60">聞くこと</td><td class="pr-4">施術7日後の身体の変化</td><td>接客・料金・施設・施術体験などを含めた総合的な満足度</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">収集</td><td class="pr-4">3択（良くなった／変わらなかった／悪化した）</td><td>5段階の星</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">表示する値</td><td class="pr-4">好転回答率＝良くなった ÷ 回答総数</td><td>星の平均値</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">件数</td><td class="pr-4">出さない（凡例の件数のみ）</td><td>出さない</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">注記</td><td class="pr-4">利用者の自己申告です。医学的な改善確率ではありません</td><td>—</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">ない時</td><td class="pr-4">ー</td><td>ー</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">聞くこと</td><td class="pr-4">接客・料金・施設・施術体験などを含めた総合的な満足度</td><td>施術7日後の身体の変化</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">表示</td><td class="pr-4">星の平均値だけ</td><td>出さない（おすすめ順にだけ使う）</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">件数</td><td class="pr-4">出さない</td><td>出さない</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">ない時</td><td class="pr-4">色のない星＋ー</td><td>おすすめ順の最後</td></tr>
     </tbody></table></div>
   <ul class="box grid gap-2 text-body-m list-disc pl-10 mt-4">
-    <li>星から好転回答率を算出しない。好転回答率から星を算出しない。</li>
-    <li>件数は出さない。「有効回答 ○件」「星の件数」「凡例の件数」はない。</li>
-    <li>評価がない時は、0% や 星0.0 を出さず、「ー」と書く。</li>
-    <li>見た目の重みは、身体の変化が主、総合満足度が従。</li>
+    <li>リング・円グラフ・「身体の変化」の点数やラベルは出さない。</li>
+    <li>件数は出さない。</li>
+    <li>評価がない時は、星0.0 を出さず、「ー」と書く。</li>
   </ul>
 </section>
 
 <!-- CARD -->
 <section id="card" class="sec">
   <h2 class="h2">カード（整体院）</h2>
-  <p class="lead">写真・店名と最寄り駅・身体の変化・総合満足度・ジャンル・予約カレンダー、の順。SPとPCで、同じ順番・同じ情報にします。</p>
+  <p class="lead">写真・店名と最寄り駅・総合満足度・ジャンル・予約カレンダー、の順。SPとPCで、同じ順番・同じ情報にします。</p>
   <div class="grid sm:grid-cols-2 gap-6">
   <div class="bg-white rounded-card p-3 max-w-[342px]">
     <div class="h-32 rounded-box bg-gradient-to-br from-lime-100 to-line"></div>
     <div class="px-1.5 py-3">
       <p class="text-heading-m font-bold">ひなた整体院</p>
       <p class="text-caption text-ink-60 mt-1">[福岡] 天神駅 徒歩5分</p>
-      <div class="flex items-center gap-2.5 mt-3"><span class="grid size-[68px] shrink-0 place-items-center rounded-full border-[3px] border-green-700"><span class="text-body-m font-bold leading-none">4.8<span class="text-caption font-normal text-ink-60">/5</span></span></span><div><p class="text-body-m font-medium">身体の変化</p><p class="text-caption text-ink-60">施術7日後</p></div></div>
       <p class="mt-3 flex items-center gap-2 text-body-s"><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><b class="text-body-m font-bold">4.4</b></p>
       <div class="flex gap-2 mt-3"><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">マッサージ・整体</span></div>
     </div>
@@ -238,33 +233,18 @@
     <div class="px-1.5 py-3">
       <p class="text-heading-m font-bold">こもれび整体院</p>
       <p class="text-caption text-ink-60 mt-1">[福岡] 薬院駅 徒歩4分</p>
-      <div class="flex items-center gap-2.5 mt-3"><span class="grid size-[68px] shrink-0 place-items-center rounded-full border-[3px] border-line"><span class="text-body-m font-bold leading-none text-ink-60">ー</span></span><p class="text-body-m font-medium">身体の変化</p></div>
       <p class="mt-2 text-body-s"><span class="text-ink-60">ー</span></p>
       <div class="flex gap-2 mt-3"><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span></div>
     </div>
   </div>
   </div>
-  <p class="text-body-s text-ink-60 mt-3">リングは、一覧では68px。右は、評価がまだない時の表示（色のないリングと「ー」）です。</p>
-</section>
-
-<!-- RESULT -->
-<section id="result" class="sec">
-  <h2 class="h2">身体の変化（リング）</h2>
-  <p class="lead">Fitono 独自の主要な判断指標。施術7日後のレビューの総合点（5点満点）を、リングの中に出します。円グラフ・凡例・件数は使いません。</p>
-  <div data-review="detail" class="bg-white rounded-card p-5 max-w-md">
-    <div class="flex items-center gap-4">
-      <span class="grid size-[88px] shrink-0 place-items-center rounded-full border-[3px] border-green-700"><span class="text-body-m font-bold leading-none">4.8<span class="text-caption font-normal text-ink-60">/5</span></span></span>
-      <div><p class="text-body-m font-bold">身体の変化（施術7日後）</p><p class="text-caption text-ink-60">レビューの総合点</p></div>
-    </div>
-    <p class="text-caption text-ink-60 mt-3">利用者の自己申告に基づく評価です。医学的な改善確率ではありません。</p>
-  </div>
-  <p class="text-body-s text-ink-60 mt-3">一覧の並び替え「おすすめ順」は、この点が高い順。評価がない時は、色のないリングと「ー」（0.0 は出さない）。</p>
+  <p class="text-body-s text-ink-60 mt-3">右は、評価がまだない時の表示（色のない星と「ー」）です。</p>
 </section>
 
 <!-- RATING -->
 <section id="rating" class="sec">
   <h2 class="h2">総合満足度（星）</h2>
-  <p class="lead">補助的な判断指標。接客・料金・施設・施術体験などを含めた総合的な満足度を、5段階の平均で見せます。件数は出さず、身体の変化（有効回答）と混ざらないようにします。</p>
+  <p class="lead">補助的な判断指標。接客・料金・施設・施術体験などを含めた総合的な満足度を、5段階の平均で見せます。件数は出しません。</p>
   <div class="box flex flex-wrap gap-10 items-end">
     <div><p class="flex items-center gap-2 text-body-s"><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><b class="text-body-m font-bold">4.4</b></p><p class="text-caption text-ink-60 mt-1">星の平均値と、星の件数を出さない</p></div>
     <div><p class="text-body-s"><span class="text-ink-60">ー</span></p><p class="text-caption text-ink-60 mt-1">0.0 も空の星も出さない</p></div>
@@ -342,7 +322,7 @@
     <li>同じ役割のボタンは、同じ高さ・同じ幅・同じ部品にする（例：予約を確定する／内容を修正する）。</li>
     <li>同じ情報は、SPとPCで同じ順番にする。端末で変えるのは、並べ方と密度だけ。</li>
     <li>入力できる所だけ枠を付ける。読むだけの情報に、枠を付けない。</li>
-    <li>総合満足度（星）と身体の変化（総合点のリング）は、別の指標。算出し合わず、ラベルで区別する。</li>
+    <li>画面に出す評価は星だけ。身体の変化は、おすすめ順の並びにだけ使う。</li>
     <li>評価がない時は、0% や 星0.0 を出さず「ー」。</li>
     <li>キャッシュバックなど、仕様にない文言を載せない。</li>
   </ul>
@@ -373,24 +353,12 @@
       <p class="text-body-s text-ink-60 mt-2">枠も影もなし。白（入力欄）でも緑（良い結果）でもない。</p>
     </div>
     <div class="box">
-      <p class="text-caption text-sun font-bold">✕ 星を、好転回答率から算出したように見せる</p>
-      <p class="mt-3 text-body-s"><span class="inline-flex"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span>　<b class="text-body-m">4.4</b>（200件）</p>
-      <p class="text-caption text-ink-60">「良くなった」と回答した割合から算出</p>
-      <p class="text-body-s text-ink-60 mt-2">2つの指標は独立。件数は凡例の件数だけ。</p>
-    </div>
-    <div class="box">
-      <p class="text-caption text-green-700 font-bold">◯ ラベルと件数で、別の指標として見せる</p>
-      <p class="mt-3 text-body-s"><span class="inline-flex"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span>　<b class="text-body-m">4.4</b></p>
-      <p class="text-body-s mt-1"><b>身体の変化</b>　95%</p>
-    </div>
-    <div class="box">
       <p class="text-caption text-sun font-bold">✕ 評価がないのに 0% や 星0.0 を出す</p>
       <p class="mt-3 text-body-s">0%　／　★0.0</p>
       <p class="text-body-s text-ink-60 mt-2">まだ評価がないだけなのに、低い評価に見える。</p>
     </div>
     <div class="box">
       <p class="text-caption text-green-700 font-bold">◯ 「ー」</p>
-      <p class="mt-3 text-body-s"><b>身体の変化</b>　<span class="text-ink-60">ー</span></p>
       <p class="text-body-s mt-1"><span class="text-ink-60">ー</span></p>
     </div>
   </div>

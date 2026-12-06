@@ -11,7 +11,7 @@
 | `tokens.json` | **トークンの唯一の正**（色・書体・余白・角丸・影） |
 | `src/tokens.css` | `tokens.json` から自動生成（Tailwind CSS 4 の `@theme`） |
 | `CLAUDE.md` | AI（Claude Code）の入口。クイックリファレンスと、タスク別の読む順番 |
-| `components/evaluation.md` | 評価指標の定義（身体の変化＝総合点のリング／総合満足度＝星） |
+| `components/evaluation.md` | 評価指標の定義（画面に出すのは星だけ）｜`components/recommend.md` おすすめ順（非表示） |
 | `components/*.md` | 部品ごとの仕様（使う時・クラス・守ること・禁止） |
 | `rules/rules.json` | 禁止ルール（機械が検査できる形） |
 | `scripts/check.mjs` | 禁止ルールの検査（`npm run check`） |

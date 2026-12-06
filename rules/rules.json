@@ -122,21 +122,14 @@
       "type": "regex",
       "pattern": "(?<![\\d.])0(?:\\.0)?%|(?<![\\d.])0\\.0(?![\\d])|(?<![\\d.])0件",
       "message": "評価がない時に 0% / 星0.0 / 0件 を出さない",
-      "fix": "「ー」と書く（色のないリングと星にする）"
+      "fix": "「ー」と書く（色のない星にする）"
     },
     {
       "id": "no-pie-chart",
       "severity": "error",
       "type": "code",
-      "message": "円グラフ・ドーナツ（conic-gradient）は使わない。身体の変化は総合点のリングで見せる",
-      "fix": "review-score.md のリング（border-green-700）にする"
-    },
-    {
-      "id": "review-needs-note",
-      "severity": "error",
-      "type": "code",
-      "message": "詳細・PCの身体の変化（data-review=\"detail\"）には、自己申告の注記を付ける",
-      "fix": "利用者の自己申告に基づく評価です。医学的な改善確率ではありません。"
+      "message": "円グラフ・ドーナツ（conic-gradient）は使わない。画面に出す評価は星だけ",
+      "fix": "星（rating.md）にする。身体の変化は画面に出さない（recommend.md）"
     },
     {
       "id": "satisfaction-secondary",
