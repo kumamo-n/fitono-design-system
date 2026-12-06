@@ -26,7 +26,7 @@
     <a class="nav-a" href="#tag">タグ</a>
     <a class="nav-a" href="#card">カード</a>
     <a class="nav-a" href="#metrics">評価指標の定義</a>
-    <a class="nav-a" href="#rating">総合満足度（星）</a>
+    <a class="nav-a" href="#rating">評価と称号</a>
     <a class="nav-a" href="#calendar">予約カレンダー</a>
     <a class="nav-a" href="#tabbar">タブバー</a>
     <p class="nav-h">ルール</p>
@@ -43,7 +43,7 @@
   <h1 class="text-heading-xl font-bold mt-1">Fitono Design System</h1>
   <p class="lead mt-3">「施術のあと、身体は良くなったのか」を、迷わず比べられるようにするための、色・書体・余白・部品のルールです。Figmaの「デザインの土台」と同じ値を、そのままコードのトークンにしています。</p>
   <ul class="grid sm:grid-cols-3 gap-3 text-body-s">
-    <li class="box !p-4"><b class="block">1. 評価は星だけ見せる</b>身体の変化は画面に出さず、おすすめ順の並びにだけ使います。数字が減ると、お店を比べやすくなります。</li>
+    <li class="box !p-4"><b class="block">1. 評価は少なく見せる</b>一覧は称号だけ、詳細は数字だけ。身体の変化は画面に出さず、おすすめ順と称号にだけ使います。数字が減ると、お店を比べやすくなります。</li>
     <li class="box !p-4"><b class="block">2. 操作は1つに絞る</b>オレンジは「次に押すボタン」だけ。他の色で目立たせない。</li>
     <li class="box !p-4"><b class="block">3. 入力と表示を見分ける</b>入力できる所だけ、枠のある欄にする。</li>
   </ul>
@@ -98,7 +98,7 @@
     <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Number/M 24 Bold</span><span class="text-number-m font-bold">95%</span><code class="text-caption text-ink-60 ml-auto">text-number-m font-bold</code></div>
     <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Button 16 Bold</span><span class="text-button font-bold">予約する</span><code class="text-caption text-ink-60 ml-auto">text-button font-bold</code></div>
   </div>
-  <p class="text-body-s text-ink-60 mt-4">最小は11px（補足のみ）。本文は15px以上。総合満足度（星）は小さく、補助にします。</p>
+  <p class="text-body-s text-ink-60 mt-4">最小は11px（補足のみ）。本文は15px以上。評価の数字は小さく、補助にします。</p>
 </section>
 
 <!-- SPACE -->
@@ -198,14 +198,14 @@
 <!-- METRICS -->
 <section id="metrics" class="sec">
   <h2 class="h2">評価指標の定義</h2>
-  <p class="lead">画面に出す評価は、星（総合満足度）だけです。身体の変化（施術7日後の回答）は画面に出さず、一覧の「おすすめ順」（良くなった割合が高い順）にだけ使います。</p>
+  <p class="lead">画面に出す評価は、詳細の「評価」の数字（総合満足度）と、称号（一葉・二葉・三葉）だけです。星のマークは使いません。身体の変化（施術7日後の回答）は画面に出さず、「おすすめ順」と称号にだけ使います。</p>
   <div class="box overflow-x-auto"><table class="w-full text-body-s min-w-[560px]">
-    <thead class="text-left text-ink-60"><tr><th class="py-2 pr-4"></th><th class="pr-4">総合満足度（星）</th><th>身体の変化（非表示）</th></tr></thead>
+    <thead class="text-left text-ink-60"><tr><th class="py-2 pr-4"></th><th class="pr-4">総合満足度（数字）</th><th>身体の変化（非表示）</th></tr></thead>
     <tbody class="divide-y divide-line align-top">
       <tr><td class="py-2 pr-4 text-ink-60">聞くこと</td><td class="pr-4">接客・料金・施設・施術体験などを含めた総合的な満足度</td><td>施術7日後の身体の変化</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">表示</td><td class="pr-4">星の平均値だけ</td><td>出さない（おすすめ順にだけ使う）</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">表示</td><td class="pr-4">詳細だけに数字。一覧は称号</td><td>出さない（おすすめ順にだけ使う）</td></tr>
       <tr><td class="py-2 pr-4 text-ink-60">件数</td><td class="pr-4">出さない</td><td>出さない</td></tr>
-      <tr><td class="py-2 pr-4 text-ink-60">ない時</td><td class="pr-4">色のない星＋ー</td><td>おすすめ順の最後</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">ない時</td><td class="pr-4">ー</td><td>おすすめ順の最後</td></tr>
     </tbody></table></div>
   <ul class="box grid gap-2 text-body-m list-disc pl-10 mt-4">
     <li>リング・円グラフ・「身体の変化」の点数やラベルは出さない。</li>
@@ -217,14 +217,13 @@
 <!-- CARD -->
 <section id="card" class="sec">
   <h2 class="h2">カード（整体院）</h2>
-  <p class="lead">写真・店名と最寄り駅・総合満足度・ジャンル・予約カレンダー、の順。SPとPCで、同じ順番・同じ情報にします。</p>
+  <p class="lead">写真（称号つき）・店名と最寄り駅・ジャンル・予約カレンダー、の順。SPとPCで、同じ順番・同じ情報にします。</p>
   <div class="grid sm:grid-cols-2 gap-6">
   <div class="bg-white rounded-card p-3 max-w-[342px]">
     <div class="h-32 rounded-box bg-gradient-to-br from-lime-100 to-line"></div>
     <div class="px-1.5 py-3">
       <p class="text-heading-m font-bold">ひなた整体院</p>
       <p class="text-caption text-ink-60 mt-1">[福岡] 天神駅 徒歩5分</p>
-      <p class="mt-3 flex items-center gap-2 text-body-s"><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><b class="text-body-m font-bold">4.4</b></p>
       <div class="flex gap-2 mt-3"><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">マッサージ・整体</span></div>
     </div>
   </div>
@@ -233,23 +232,22 @@
     <div class="px-1.5 py-3">
       <p class="text-heading-m font-bold">こもれび整体院</p>
       <p class="text-caption text-ink-60 mt-1">[福岡] 薬院駅 徒歩4分</p>
-      <p class="mt-2 text-body-s"><span class="text-ink-60">ー</span></p>
       <div class="flex gap-2 mt-3"><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span></div>
     </div>
   </div>
   </div>
-  <p class="text-body-s text-ink-60 mt-3">右は、評価がまだない時の表示（色のない星と「ー」）です。</p>
+  <p class="text-body-s text-ink-60 mt-3">評価がまだない店には、称号を付けません。</p>
 </section>
 
 <!-- RATING -->
 <section id="rating" class="sec">
-  <h2 class="h2">総合満足度（星）</h2>
-  <p class="lead">補助的な判断指標。接客・料金・施設・施術体験などを含めた総合的な満足度を、5段階の平均で見せます。件数は出しません。</p>
+  <h2 class="h2">評価と称号</h2>
+  <p class="lead">評価の数字は詳細画面だけ。星のマークは使いません。一覧には、称号（一葉・二葉・三葉）だけを写真の左上に出します。</p>
   <div class="box flex flex-wrap gap-10 items-end">
-    <div><p class="flex items-center gap-2 text-body-s"><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><b class="text-body-m font-bold">4.4</b></p><p class="text-caption text-ink-60 mt-1">星の平均値と、星の件数を出さない</p></div>
-    <div><p class="text-body-s"><span class="text-ink-60">ー</span></p><p class="text-caption text-ink-60 mt-1">0.0 も空の星も出さない</p></div>
+    <div><p class="flex items-baseline gap-2"><span class="text-caption text-ink-60">評価</span><b class="text-body-m font-bold">4.4</b><span class="text-caption text-ink-60">/ 5</span></p><p class="text-caption text-ink-60 mt-1">詳細の店名・住所の下</p></div>
+    <div><span class="h-7 px-2.5 inline-flex items-center gap-1 rounded-pill bg-lime-100 text-caption font-bold text-green-700"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12C2 6 5 2 12 2C12 9 9 12 2 12Z" fill="currentColor"/></svg>三葉 2026</span><p class="text-caption text-ink-60 mt-1">称号。身体の変化の上位だけ。点数は出さない</p></div>
+    <div><p class="text-body-s"><span class="text-ink-60">ー</span></p><p class="text-caption text-ink-60 mt-1">評価がない時（0.0 は出さない）</p></div>
   </div>
-  <div class="box mt-4"><p class="text-caption text-ink-60 mb-2">星の塗り方：平均値を0.5刻みで切り捨てる（食べログと同じ）。数字は平均のまま。</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-body-s"><div class="flex items-center gap-2"><b class="text-body-m">3.2</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span><span class="star star-empty">★</span></span><span class="text-caption text-ink-60">星3つ</span></div><div class="flex items-center gap-2"><b class="text-body-m">3.5</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-half">★</span><span class="star star-empty">★</span></span><span class="text-caption text-ink-60">星3.5</span></div><div class="flex items-center gap-2"><b class="text-body-m">4.4</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><span class="text-caption text-ink-60">星4つ</span></div><div class="flex items-center gap-2"><b class="text-body-m">4.8</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-half">★</span></span><span class="text-caption text-ink-60">星4.5</span></div></div></div>
 </section>
 
 <!-- CALENDAR -->
@@ -322,7 +320,7 @@
     <li>同じ役割のボタンは、同じ高さ・同じ幅・同じ部品にする（例：予約を確定する／内容を修正する）。</li>
     <li>同じ情報は、SPとPCで同じ順番にする。端末で変えるのは、並べ方と密度だけ。</li>
     <li>入力できる所だけ枠を付ける。読むだけの情報に、枠を付けない。</li>
-    <li>画面に出す評価は星だけ。身体の変化は、おすすめ順の並びにだけ使う。</li>
+    <li>画面に出す評価は、詳細の数字と称号だけ。身体の変化は、おすすめ順と称号にだけ使う。</li>
     <li>評価がない時は、0% や 星0.0 を出さず「ー」。</li>
     <li>キャッシュバックなど、仕様にない文言を載せない。</li>
   </ul>

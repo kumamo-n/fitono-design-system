@@ -1,41 +1,20 @@
-# 総合満足度（星評価）
+# 評価（総合満足度）
 
-**補助的な判断指標。** 接客・料金・施設・施術体験などを含めた、利用者の総合的な満足度（5段階）。定義は `evaluation.md`。
+**星のマークは使わない。** 評価の数字は **詳細画面だけ** に出す。一覧には出さない（一覧は称号のみ。`badge.md`）。
 
 ```html
-<p class="flex items-center gap-2 text-body-s">
-  
-  <span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span>
-  <b class="text-body-m font-bold">4.4</b>
-  
+<p class="flex items-baseline gap-2">
+  <span class="text-caption text-ink-60">評価</span><b class="text-body-m font-bold">4.4</b><span class="text-caption text-ink-60">/ 5</span>
 </p>
 ```
-- 表示するのは **星の平均値** だけ。星の件数は出さない。
-- 星の前にラベルは付けない（星と平均の数字だけ）。画面に出す評価は星だけ。
-- 置き場所は **店名・住所のすぐ下**（一覧・詳細・SP・PC共通）。
-- 大きさは（数字は `text-body-m` まで。`text-number-l` を使わない）。
-- 星は `star-full`（塗り）・`star-half`（半分）・`star-empty`（空）。色はそれぞれ `text-star`／`text-line`。
-
-## 星の塗り方（食べログと同じ）
-平均値を **0.5 刻みで切り捨てた分だけ** 塗る。数字は平均値のまま表示する。
-
-| 平均 | 塗る星 |
-|---|---|
-| 3.2 | 星3つ |
-| 3.5〜3.9 | 星3.5（3つと半分） |
-| 4.4 | 星4つ |
-| 4.5〜4.9 | 星4.5（4つと半分） |
-
-- 四捨五入しない。半分にするかは「0.5を超えたか」だけで決める。
-- 塗る色は `text-star`（オレンジ寄りの黄色）。オレンジ（`orange-500`）は「次に押すボタン」だけなので、星には使わない。
-
-## 評価がない時
-```html
-<p class="text-body-s"><span class="text-ink-60">ー</span></p>
-```
-- **0.0 は出さない。** 色をつけない星（`text-line`）を5つ＋「ー」（食べログと同じ）。
+- 表示するのは **平均値** だけ。件数は出さない。
+- 置き場所は **詳細の店名・住所のすぐ下**（SP・PC共通。称号は店名の横）。
+- 大きさは小さく（数字は `text-body-m` まで。`text-number-l` を使わない）。
+- 聞くこと: 接客・料金・施設・施術体験などを含めた総合的な満足度（5段階）。
+- 評価がない時は **「ー」**（0.0 は出さない）。
 
 ## 禁止
-- 星の件数がない（`stars-with-count`）。ラベルがない（`rating-labels`）。
-- 「良くなった」と回答した割合から星を算出する、または、そう読める説明を書く（`no-star-from-recovery`）。
-- 「星0.0」「0.0」を出す（`no-zero-rating`）。
+- 星のマーク・色のない星を出す。
+- 件数を出す。
+- 「0.0」を出す（`no-zero-rating`）。
+- 「良くなった」と回答した割合から算出する、または、そう読める説明を書く（`no-star-from-recovery`）。
