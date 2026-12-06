@@ -20,7 +20,7 @@
 | 入力欄（入力できる時だけ。角丸 12、ボタンの丸型と区別） | `rounded-field border border-line bg-white px-5 py-2` |
 | 読むだけの情報 | 枠なし。`text-caption text-ink-60`（ラベル）＋`text-body-m font-medium`（値） |
 | 選択済み | `bg-lime-100 border-2 border-green-700` |
-| レビューの総合点（詳細だけ・星マークなし） | リング（`size-[72px] rounded-full border-[3px] border-green-700`、中央に `4.4`＋`/5`）＋ラベル「レビューの総合点」＋内訳（接客・料金・施設・施術）。一覧には出さない。ない時はリング `border-line`＋「ー」（`rating.md`） |
+| レビューの総合点（詳細だけ・星マークなし） | リング（点数に比例した弧。SVG・`stroke-green-700`、下地 `stroke-line`、中央に `4.4`＋`/5`）＋ラベル「レビューの総合点」＋内訳（接客・料金・施設・施術）。一覧には出さない。ない時は弧なしのリング＋「ー」（`rating.md`） |
 | 称号（一覧は写真の左上・詳細は店名の横） | `h-7 px-2.5 inline-flex items-center gap-1 rounded-pill bg-lime-100 text-caption font-bold text-green-700`＋葉のSVG＋「三葉 2026」（`badge.md`）。点数は出さない |
 | 評価がない | 「ー」。0% も 星0.0 も出さない |
 | 余白 | SP画面 24 / PC画面 40 / カード 20 / 箱 16 / 行 12。**上下左右は同じ値** |
