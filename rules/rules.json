@@ -92,7 +92,7 @@
       "type": "regex",
       "pattern": "悪化[^<]{0,60}(text|bg)-(sun|red)",
       "message": "『悪化した』を赤にしない",
-      "fix": "bg-chart-worse（グレーベージュ）"
+      "fix": "text-ink-60 など、赤以外にする"
     },
     {
       "id": "equal-padding",
@@ -122,13 +122,20 @@
       "type": "regex",
       "pattern": "(?<![\\d.])0(?:\\.0)?%|(?<![\\d.])0\\.0(?![\\d])|(?<![\\d.])0件",
       "message": "評価がない時に 0% / 星0.0 / 0件 を出さない",
-      "fix": "「ー」と書く（星も円グラフも出さない）"
+      "fix": "「ー」と書く（色のないリングと星にする）"
     },
     {
-      "id": "chart-needs-note",
+      "id": "no-pie-chart",
       "severity": "error",
       "type": "code",
-      "message": "詳細・PCの円グラフ（data-chart=\"detail\"）には、自己申告の注記を付ける",
+      "message": "円グラフ・ドーナツ（conic-gradient）は使わない。身体の変化は総合点のリングで見せる",
+      "fix": "review-score.md のリング（border-green-700）にする"
+    },
+    {
+      "id": "review-needs-note",
+      "severity": "error",
+      "type": "code",
+      "message": "詳細・PCの身体の変化（data-review=\"detail\"）には、自己申告の注記を付ける",
       "fix": "利用者の自己申告に基づく評価です。医学的な改善確率ではありません。"
     },
     {

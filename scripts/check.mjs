@@ -89,8 +89,11 @@ const codeChecks = {
     });
     return out;
   },
-  "chart-needs-note"(src, dom) {
-    return dom.querySelectorAll('[data-chart="detail"]').filter((e) => !(e.textContent.includes("自己申告") && e.textContent.includes("医学的"))).map((e) => ({ line: lineOf(src, e.range[0]), detail: "自己申告の注記がない" }));
+  "no-pie-chart"(src, dom) {
+    return charts(dom).map((e) => ({ line: lineOf(src, e.range[0]), detail: "conic-gradient" }));
+  },
+  "review-needs-note"(src, dom) {
+    return dom.querySelectorAll('[data-review="detail"]').filter((e) => !(e.textContent.includes("自己申告") && e.textContent.includes("医学的"))).map((e) => ({ line: lineOf(src, e.range[0]), detail: "自己申告の注記がない" }));
   },
   "satisfaction-secondary"(src, dom) {
     const out = [];
