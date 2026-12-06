@@ -1,0 +1,18 @@
+{
+  "name": "fitono-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fitono（整体院マッチング）のデザインシステム。Figmaの「デザインの土台」と同じ値を、Tailwind CSS 4 のトークンとして管理する。",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "build": "npm run tokens && tailwindcss -i src/input.css -o docs/assets/site.css --minify",
+    "watch": "tailwindcss -i src/input.css -o docs/assets/site.css --watch",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/zen-maru-gothic": "^5.2.0",
+    "@tailwindcss/cli": "^4.0.0",
+    "node-html-parser": "^9.0.10",
+    "tailwindcss": "^4.0.0"
+  }
+}

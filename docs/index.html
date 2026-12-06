@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitono Design System</title>
+<meta name="description" content="整体院マッチングサービス Fitono のデザインシステム。色・書体・余白・部品と、使い方・禁止例。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="text-body-m">
+
+<div class="lg:flex">
+<!-- Sidebar -->
+<aside class="lg:w-64 lg:shrink-0 lg:h-screen lg:sticky lg:top-0 lg:overflow-y-auto bg-white border-b lg:border-b-0 lg:border-r border-line p-6">
+  <a href="#top" class="block text-heading-m font-bold">Fitono <span class="text-green-700">DS</span></a>
+  <p class="text-caption text-ink-60 mt-1">v0.1 ／ Tailwind CSS 4</p>
+  <nav class="mt-4">
+    <p class="nav-h">基盤</p>
+    <a class="nav-a" href="#color">色</a>
+    <a class="nav-a" href="#type">書体</a>
+    <a class="nav-a" href="#space">余白・角丸・影</a>
+    <p class="nav-h">部品</p>
+    <a class="nav-a" href="#button">ボタン</a>
+    <a class="nav-a" href="#field">入力欄と表示欄</a>
+    <a class="nav-a" href="#option">選択肢（ラジオ）</a>
+    <a class="nav-a" href="#tag">タグ</a>
+    <a class="nav-a" href="#card">カード</a>
+    <a class="nav-a" href="#metrics">評価指標の定義</a>
+    <a class="nav-a" href="#result">身体の変化（円グラフ）</a>
+    <a class="nav-a" href="#rating">総合満足度（星）</a>
+    <a class="nav-a" href="#calendar">予約カレンダー</a>
+    <a class="nav-a" href="#tabbar">タブバー</a>
+    <p class="nav-h">ルール</p>
+    <a class="nav-a" href="#rules">余白と配置のルール</a>
+    <a class="nav-a" href="#dont">やってはいけない例</a>
+  </nav>
+</aside>
+
+<!-- Main -->
+<main id="top" class="flex-1 min-w-0 px-6 lg:px-14 py-10 max-w-5xl">
+
+<header>
+  <p class="text-caption text-ink-60">整体院マッチングサービス</p>
+  <h1 class="text-heading-xl font-bold mt-1">Fitono Design System</h1>
+  <p class="lead mt-3">「施術のあと、身体は良くなったのか」を、迷わず比べられるようにするための、色・書体・余白・部品のルールです。Figmaの「デザインの土台」と同じ値を、そのままコードのトークンにしています。</p>
+  <ul class="grid sm:grid-cols-3 gap-3 text-body-s">
+    <li class="box !p-4"><b class="block">1. 身体の変化を主役にする</b>好転回答率（円グラフ）を主に、総合満足度（星）を補助に。2つは別の指標として見せる。</li>
+    <li class="box !p-4"><b class="block">2. 操作は1つに絞る</b>オレンジは「次に押すボタン」だけ。他の色で目立たせない。</li>
+    <li class="box !p-4"><b class="block">3. 入力と表示を見分ける</b>入力できる所だけ、枠のある欄にする。</li>
+  </ul>
+  <p class="text-caption text-ink-60 mt-4">※ 写真は生成画像、数値・名称は架空です。キャンセル規定などは仮仕様です。</p>
+</header>
+
+<!-- COLOR -->
+<section id="color" class="sec">
+  <h2 class="h2">色</h2>
+  <p class="lead">背景はアイボリー、文字はインク、アクセントはライムとオレンジ。緑は「良い結果」を表す色なので、お知らせや入力欄の背景には使いません。</p>
+
+  <h3 class="h3">基本</h3>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-body-s">
+    <div><div class="h-16 rounded-box border border-line bg-ivory"></div><b class="block mt-2">Ivory</b><code>#FAFAF3</code><br><code class="text-ink-60">bg-ivory</code><p class="text-caption text-ink-60">画面の背景</p></div>
+    <div><div class="h-16 rounded-box border border-line bg-ivory-deep"></div><b class="block mt-2">Ivory Deep</b><code>#F1F2E3</code><br><code class="text-ink-60">bg-ivory-deep</code><p class="text-caption text-ink-60">お店のアピールの面</p></div>
+    <div><div class="h-16 rounded-box border border-line bg-white"></div><b class="block mt-2">White</b><code>#FFFFFF</code><br><code class="text-ink-60">bg-white</code><p class="text-caption text-ink-60">カード・欄の背景</p></div>
+    <div><div class="h-16 rounded-box bg-ink"></div><b class="block mt-2">Ink</b><code>#263125</code><br><code class="text-ink-60">text-ink</code><p class="text-caption text-ink-60">本文・見出し</p></div>
+    <div><div class="h-16 rounded-box bg-ink-60"></div><b class="block mt-2">Ink/60</b><code>#6B7468</code><br><code class="text-ink-60">text-ink-60</code><p class="text-caption text-ink-60">補足・ラベル</p></div>
+    <div><div class="h-16 rounded-box border border-line bg-line"></div><b class="block mt-2">Line</b><code>#E3E6D6</code><br><code class="text-ink-60">border-line</code><p class="text-caption text-ink-60">枠線・区切り・無効</p></div>
+  </div>
+
+  <h3 class="h3">アクセント</h3>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-body-s">
+    <div><div class="h-16 rounded-box bg-orange-500"></div><b class="block mt-2">Orange/500</b><code>#F58A2E</code><br><code class="text-ink-60">bg-orange-500</code><p class="text-caption text-ink-60">主ボタン（1画面に1つ）</p></div>
+    <div><div class="h-16 rounded-box bg-orange-300"></div><b class="block mt-2">Orange/300</b><code>#FFB477</code><br><code class="text-ink-60">bg-orange-300</code><p class="text-caption text-ink-60">○の空き印など</p></div>
+    <div><div class="h-16 rounded-box bg-lime-500"></div><b class="block mt-2">Lime/500</b><code>#CDEB7D</code><br><code class="text-ink-60">bg-lime-500</code><p class="text-caption text-ink-60">選択中のタブ</p></div>
+    <div><div class="h-16 rounded-box bg-lime-100 border border-line"></div><b class="block mt-2">Lime/100</b><code>#EEF7D3</code><br><code class="text-ink-60">bg-lime-100</code><p class="text-caption text-ink-60">タグ・選択済みの行</p></div>
+    <div><div class="h-16 rounded-box bg-green-700"></div><b class="block mt-2">Green/700</b><code>#5E9E1A</code><br><code class="text-ink-60">bg-green-700</code><p class="text-caption text-ink-60">選択の印・枠</p></div>
+  </div>
+
+  <h3 class="h3">評価・カレンダー</h3>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-body-s">
+    <div><div class="h-16 rounded-box bg-star"></div><b class="block mt-2">Star</b><code>#F2B21E</code><br><code class="text-ink-60">text-star</code></div>
+    <div><div class="h-16 rounded-box bg-chart-better"></div><b class="block mt-2">Chart/Better</b><code>#A8D94E</code><br><code class="text-ink-60">bg-chart-better</code><p class="text-caption text-ink-60">良くなった</p></div>
+    <div><div class="h-16 rounded-box bg-chart-same"></div><b class="block mt-2">Chart/Same</b><code>#819F42</code><br><code class="text-ink-60">bg-chart-same</code><p class="text-caption text-ink-60">変わらなかった</p></div>
+    <div><div class="h-16 rounded-box bg-chart-worse"></div><b class="block mt-2">Chart/Worse</b><code>#B8B2A7</code><br><code class="text-ink-60">bg-chart-worse</code><p class="text-caption text-ink-60">悪化した（赤にしない）</p></div>
+    <div><div class="h-16 rounded-box bg-sun"></div><b class="block mt-2">Sun</b><code>#E0453A</code><br><code class="text-ink-60">text-sun</code><p class="text-caption text-ink-60">日曜の日付</p></div>
+    <div><div class="h-16 rounded-box bg-sat"></div><b class="block mt-2">Sat</b><code>#3A7BD5</code><br><code class="text-ink-60">text-sat</code><p class="text-caption text-ink-60">土曜の日付</p></div>
+  </div>
+  <p class="text-body-s text-ink-60 mt-4">「悪化した」を赤にしないのは、一覧で並んだ時に、お店を責めているように見えないようにするためです。</p>
+</section>
+
+<!-- TYPE -->
+<section id="type" class="sec">
+  <h2 class="h2">書体</h2>
+  <p class="lead">Zen Maru Gothic（丸ゴシック）の1書体だけ。やわらかさで、初めて整体院に行く人の緊張を和らげます。</p>
+  <div class="box divide-y divide-line">
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Heading/XL 28 Bold</span><span class="text-heading-xl font-bold">整体院を探す</span><code class="text-caption text-ink-60 ml-auto">text-heading-xl font-bold</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Heading/L 22 Bold</span><span class="text-heading-l font-bold">ひなた整体院</span><code class="text-caption text-ink-60 ml-auto">text-heading-l font-bold</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Heading/M 18 Bold</span><span class="text-heading-m font-bold">施術7日後の結果</span><code class="text-caption text-ink-60 ml-auto">text-heading-m font-bold</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Body/M 15 Medium</span><span class="text-body-m font-medium">腰痛・肩こりの施術が得意です</span><code class="text-caption text-ink-60 ml-auto">text-body-m font-medium</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Body/S 13 Regular</span><span class="text-body-s">接客・料金・施設・施術体験などを含めた総合的な満足度</span><code class="text-caption text-ink-60 ml-auto">text-body-s</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Caption 11 Regular</span><span class="text-caption">[福岡] 天神駅 徒歩5分</span><code class="text-caption text-ink-60 ml-auto">text-caption</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Number/L 36 Bold</span><span class="text-number-l font-bold">4.8</span><code class="text-caption text-ink-60 ml-auto">text-number-l font-bold</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Number/M 24 Bold</span><span class="text-number-m font-bold">95%</span><code class="text-caption text-ink-60 ml-auto">text-number-m font-bold</code></div>
+    <div class="py-3 flex flex-wrap items-baseline gap-4"><span class="w-40 text-body-s text-ink-60">Button 16 Bold</span><span class="text-button font-bold">予約する</span><code class="text-caption text-ink-60 ml-auto">text-button font-bold</code></div>
+  </div>
+  <p class="text-body-s text-ink-60 mt-4">最小は11px（補足のみ）。本文は15px以上。好転回答率の数字は大きく太く。総合満足度（星）は小さく、補助にします。</p>
+</section>
+
+<!-- SPACE -->
+<section id="space" class="sec">
+  <h2 class="h2">余白・角丸・影</h2>
+  <p class="lead">余白は「上下左右を同じ」にします。上は16px・下は8px、のような不揃いを作りません。</p>
+
+  <h3 class="h3">余白（4pxの倍数）</h3>
+  <div class="box overflow-x-auto"><table class="w-full text-body-s">
+    <thead class="text-left text-ink-60"><tr><th class="py-2 pr-4">場所</th><th class="pr-4">値</th><th>Tailwind</th></tr></thead>
+    <tbody class="divide-y divide-line">
+      <tr><td class="py-2 pr-4">SP 画面の左右・上下</td><td class="pr-4">24px</td><td><code>p-6</code></td></tr>
+      <tr><td class="py-2 pr-4">PC 画面の左右・上下</td><td class="pr-4">40px</td><td><code>p-10</code></td></tr>
+      <tr><td class="py-2 pr-4">カードの内側</td><td class="pr-4">20px（SPの一覧は12px）</td><td><code>p-5</code></td></tr>
+      <tr><td class="py-2 pr-4">カード内の小さな箱</td><td class="pr-4">16px</td><td><code>p-4</code></td></tr>
+      <tr><td class="py-2 pr-4">行（ラベル＋値）</td><td class="pr-4">12px</td><td><code>py-3</code></td></tr>
+      <tr><td class="py-2 pr-4">PCのサイドバー</td><td class="pr-4">24px</td><td><code>p-6</code></td></tr>
+      <tr><td class="py-2 pr-4">モーダル</td><td class="pr-4">32px</td><td><code>p-8</code></td></tr>
+      <tr><td class="py-2 pr-4">円グラフと凡例の間</td><td class="pr-4">16px</td><td><code>gap-4</code></td></tr>
+    </tbody></table></div>
+
+  <h3 class="h3">角丸</h3>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 text-body-s text-center">
+    <div><div class="h-20 bg-white border border-line rounded-card"></div><b class="block mt-2">card 20</b><code class="text-ink-60">rounded-card</code></div>
+    <div><div class="h-20 bg-white border border-line rounded-field"></div><b class="block mt-2">field 12</b><code class="text-ink-60">rounded-field</code></div>
+    <div><div class="h-20 bg-white border border-line rounded-box"></div><b class="block mt-2">box 16</b><code class="text-ink-60">rounded-box</code></div>
+    <div><div class="h-20 bg-white border border-line rounded-cell"></div><b class="block mt-2">cell 12</b><code class="text-ink-60">rounded-cell</code></div>
+    <div><div class="h-20 bg-lime-100 rounded-pill"></div><b class="block mt-2">pill</b><code class="text-ink-60">rounded-pill</code></div>
+  </div>
+
+  <h3 class="h3">影</h3>
+  <div class="grid sm:grid-cols-2 gap-6 text-body-s">
+    <div class="bg-white rounded-card p-6"><b>影なし</b><br><code class="text-ink-60">カード・入力欄・メニュー</code><p class="text-caption text-ink-60 mt-1">ボタンも影なし。</p></div>
+    <div class="bg-white rounded-card p-6"><b>影は使わない</b><br><code class="text-ink-60">ボタンも、カードも</code><p class="text-caption text-ink-60 mt-1">区別は色と枠線で。</p></div>
+  </div>
+</section>
+
+<!-- BUTTON -->
+<section id="button" class="sec">
+  <h2 class="h2">ボタン</h2>
+  <p class="lead">高さ52px、丸い形。オレンジの主ボタンは、1画面に1つだけ置きます。</p>
+  <div class="box grid sm:grid-cols-3 gap-4">
+    <div><button class="w-full h-[52px] rounded-pill bg-orange-500 text-white text-button font-bold">予約する</button><p class="text-caption text-ink-60 mt-2">Primary ／ 次に押すボタン</p></div>
+    <div><button class="w-full h-[52px] rounded-pill bg-white border-2 border-line text-ink text-button font-bold">閉じる</button><p class="text-caption text-ink-60 mt-2">Secondary ／ 戻る・閉じる</p></div>
+    <div><button disabled class="w-full h-[52px] rounded-pill bg-line text-ink-60 text-button font-bold">回答を送信</button><p class="text-caption text-ink-60 mt-2">Disabled ／ 条件が足りない時</p></div>
+  </div>
+  <pre class="code mt-4">&lt;button class="h-[52px] w-full rounded-pill bg-orange-500 text-button font-bold text-white"&gt;予約する&lt;/button&gt;</pre>
+</section>
+
+<!-- FIELD -->
+<section id="field" class="sec">
+  <h2 class="h2">入力欄と表示欄</h2>
+  <p class="lead">入力できる所だけ、白い丸い枠にします。入力できない情報（ログイン情報の氏名など）は、枠を付けず、ラベルと値だけで表示します。お店のアピールは、少し濃いアイボリーの面（枠なし）にします。</p>
+  <div class="grid sm:grid-cols-2 gap-6">
+    <div class="box">
+      <p class="text-caption text-green-700 font-bold mb-3">入力できる（枠あり）</p>
+      <div class="rounded-field bg-white border border-line px-5 py-2"><span class="block text-caption text-ink-60">地域</span><span class="block text-body-m font-medium">福岡市</span></div>
+      <div class="rounded-box bg-white border-[1.5px] border-line px-4 py-3 mt-3 h-24"><span class="text-body-s text-ink-60">お店へのご要望があれば入力してください</span></div>
+      <pre class="code mt-4">&lt;label class="block rounded-field border border-line bg-white px-5 py-2"&gt;
+  &lt;span class="block text-caption text-ink-60"&gt;地域&lt;/span&gt;
+  &lt;input class="w-full text-body-m font-medium outline-none"&gt;
+&lt;/label&gt;</pre>
+    </div>
+    <div class="box">
+      <p class="text-caption text-ink-60 font-bold mb-3">入力できない（枠なし・下線のみ）</p>
+      <div class="border-b border-line pb-2"><span class="block text-caption text-ink-60">氏名</span><span class="block text-body-m font-medium">田中 太郎</span></div>
+      <div class="mt-4 rounded-box bg-ivory-deep p-4"><span class="block text-caption text-ink-60">お店のアピール</span><span class="block text-body-m font-medium mt-1">腰痛・肩こりの施術が得意です</span></div>
+      <pre class="code mt-4">&lt;dl class="border-b border-line pb-2"&gt;
+  &lt;dt class="text-caption text-ink-60"&gt;氏名&lt;/dt&gt;
+  &lt;dd class="text-body-m font-medium"&gt;田中 太郎&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<!-- OPTION -->
+<section id="option" class="sec">
+  <h2 class="h2">選択肢（ラジオ）</h2>
+  <p class="lead">評価の回答は、身体の状態の3択だけ。選んだ行は、薄いライム背景とグリーンの枠で示します。</p>
+  <div class="box max-w-sm grid gap-3">
+    <label class="flex items-center gap-3 h-14 px-4 rounded-[18px] bg-lime-100 border-2 border-green-700"><span class="size-5 rounded-full border-2 border-green-700 grid place-items-center"><span class="size-2.5 rounded-full bg-green-700"></span></span><span class="text-body-m font-medium">良くなった</span></label>
+    <label class="flex items-center gap-3 h-14 px-4 rounded-[18px] bg-white border-[1.5px] border-line"><span class="size-5 rounded-full border-2 border-ink-60"></span><span class="text-body-m font-medium">変わらなかった</span></label>
+    <label class="flex items-center gap-3 h-14 px-4 rounded-[18px] bg-white border-[1.5px] border-line"><span class="size-5 rounded-full border-2 border-ink-60"></span><span class="text-body-m font-medium">悪化した</span></label>
+  </div>
+  <p class="text-body-s text-ink-60 mt-3">左のラジオの余白と、右端の余白は同じにします（16px）。</p>
+</section>
+
+<!-- TAG -->
+<section id="tag" class="sec">
+  <h2 class="h2">タグ</h2>
+  <p class="lead">ジャンルを示す、高さ30pxの丸いタグ。背景はLime/100、文字はInk 11px。</p>
+  <div class="box flex gap-2 flex-wrap">
+    <span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span>
+    <span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">マッサージ・整体</span>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics" class="sec">
+  <h2 class="h2">評価指標の定義</h2>
+  <p class="lead">Fitono の評価は、独立した2つの指標です。片方からもう片方を算出しません。身体の変化が主要な判断指標、総合満足度は補助です。</p>
+  <div class="box overflow-x-auto"><table class="w-full text-body-s min-w-[560px]">
+    <thead class="text-left text-ink-60"><tr><th class="py-2 pr-4"></th><th class="pr-4 text-green-700">身体の変化（主）</th><th>総合満足度（補助）</th></tr></thead>
+    <tbody class="divide-y divide-line align-top">
+      <tr><td class="py-2 pr-4 text-ink-60">聞くこと</td><td class="pr-4">施術7日後の身体の変化</td><td>接客・料金・施設・施術体験などを含めた総合的な満足度</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">収集</td><td class="pr-4">3択（良くなった／変わらなかった／悪化した）</td><td>5段階の星</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">表示する値</td><td class="pr-4">好転回答率＝良くなった ÷ 回答総数</td><td>星の平均値</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">件数</td><td class="pr-4">出さない（凡例の件数のみ）</td><td>出さない</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">注記</td><td class="pr-4">利用者の自己申告です。医学的な改善確率ではありません</td><td>—</td></tr>
+      <tr><td class="py-2 pr-4 text-ink-60">ない時</td><td class="pr-4">ー</td><td>ー</td></tr>
+    </tbody></table></div>
+  <ul class="box grid gap-2 text-body-m list-disc pl-10 mt-4">
+    <li>星から好転回答率を算出しない。好転回答率から星を算出しない。</li>
+    <li>件数は円グラフの凡例の件数だけ。「有効回答 ○件」「星の件数」は出さない。</li>
+    <li>評価がない時は、0% や 星0.0 を出さず、「ー」と書く。</li>
+    <li>見た目の重みは、身体の変化が主、総合満足度が従。</li>
+  </ul>
+</section>
+
+<!-- CARD -->
+<section id="card" class="sec">
+  <h2 class="h2">カード（整体院）</h2>
+  <p class="lead">写真・店名と最寄り駅・身体の変化・総合満足度・ジャンル・予約カレンダー、の順。SPとPCで、同じ順番・同じ情報にします。</p>
+  <div class="grid sm:grid-cols-2 gap-6">
+  <div class="bg-white rounded-card p-3 max-w-[342px]">
+    <div class="h-32 rounded-box bg-gradient-to-br from-lime-100 to-line"></div>
+    <div class="px-1.5 py-3">
+      <p class="text-heading-m font-bold">ひなた整体院</p>
+      <p class="text-caption text-ink-60 mt-1">[福岡] 天神駅 徒歩5分</p>
+      <div class="flex items-center gap-3 mt-3"><div class="relative size-14 shrink-0 grid place-items-center rounded-full" style="background:conic-gradient(var(--color-chart-better) 0 95%,var(--color-chart-same) 95% 98%,var(--color-chart-worse) 98% 100%)"><div class="absolute inset-[7px] rounded-full bg-white"></div><span class="relative text-body-s font-bold">95%</span></div><p class="text-body-m font-medium">身体の変化<span class="text-caption text-ink-60"></span></p></div>
+      <p class="mt-3 flex items-center gap-2 text-body-s"><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><b class="text-body-m font-bold">4.4</b></p>
+      <div class="flex gap-2 mt-3"><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">マッサージ・整体</span></div>
+    </div>
+  </div>
+  <div class="bg-white rounded-card p-3 max-w-[342px] self-start">
+    <div class="h-32 rounded-box bg-gradient-to-br from-lime-100 to-line"></div>
+    <div class="px-1.5 py-3">
+      <p class="text-heading-m font-bold">こもれび整体院</p>
+      <p class="text-caption text-ink-60 mt-1">[福岡] 薬院駅 徒歩4分</p>
+      <p class="mt-3 text-body-s"><span class="font-bold">身体の変化</span>　<span class="text-ink-60">ー</span></p>
+      <p class="mt-2 text-body-s"><span class="text-ink-60">ー</span></p>
+      <div class="flex gap-2 mt-3"><span class="h-[30px] px-4 inline-flex items-center rounded-pill bg-lime-100 text-caption">整体・整骨</span></div>
+    </div>
+  </div>
+  </div>
+  <p class="text-body-s text-ink-60 mt-3">SPの一覧では、円グラフは凡例なしの小さな形（56px）。凡例つきは詳細画面とPCで見せます。右は、評価がまだない時の表示です。</p>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="sec">
+  <h2 class="h2">身体の変化（円グラフ）</h2>
+  <p class="lead">Fitono 独自の主要な判断指標。施術7日後の自己申告を、3択で見せます。中央に好転回答率、凡例は件数だけ。有効回答の件数を必ず併記します。</p>
+  <div data-chart="detail" class="bg-white rounded-card p-5 max-w-md">
+    <p class="text-body-m font-bold">身体の変化（施術7日後）</p>
+    <div class="flex items-center gap-4 mt-4">
+      <div class="text-center"><div class="relative size-24 shrink-0 grid place-items-center rounded-full" style="background:conic-gradient(var(--color-chart-better) 0 95%,var(--color-chart-same) 95% 98%,var(--color-chart-worse) 98% 100%)"><div class="absolute inset-[12px] rounded-full bg-white"></div><span class="relative text-number-m font-bold">95%</span></div></div>
+      <ul class="flex-1 text-body-s grid gap-3">
+        <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-chart-better"></span>良くなった<b class="ml-auto text-body-m">190件</b></li>
+        <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-chart-same"></span>変わらなかった<b class="ml-auto text-body-m">6件</b></li>
+        <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-chart-worse"></span>悪化した<b class="ml-auto text-body-m">4件</b></li>
+      </ul>
+    </div>
+    <p class="text-caption text-ink-60 mt-1">利用者の自己申告に基づく評価です。医学的な改善確率ではありません。</p>
+  </div>
+  <p class="text-body-s text-ink-60 mt-3">好転回答率 ＝ 「良くなった」の件数 ÷ 回答総数。評価がない時は、0% の円グラフを出さず「ー」。</p>
+</section>
+
+<!-- RATING -->
+<section id="rating" class="sec">
+  <h2 class="h2">総合満足度（星）</h2>
+  <p class="lead">補助的な判断指標。接客・料金・施設・施術体験などを含めた総合的な満足度を、5段階の平均で見せます。件数は出さず、身体の変化（有効回答）と混ざらないようにします。</p>
+  <div class="box flex flex-wrap gap-10 items-end">
+    <div><p class="flex items-center gap-2 text-body-s"><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><b class="text-body-m font-bold">4.4</b></p><p class="text-caption text-ink-60 mt-1">星の平均値と、星の件数を出さない</p></div>
+    <div><p class="text-body-s"><span class="text-ink-60">ー</span></p><p class="text-caption text-ink-60 mt-1">0.0 も空の星も出さない</p></div>
+  </div>
+  <div class="box mt-4"><p class="text-caption text-ink-60 mb-2">星の塗り方：平均値を0.5刻みで切り捨てる（食べログと同じ）。数字は平均のまま。</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-body-s"><div class="flex items-center gap-2"><b class="text-body-m">3.2</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span><span class="star star-empty">★</span></span><span class="text-caption text-ink-60">星3つ</span></div><div class="flex items-center gap-2"><b class="text-body-m">3.5</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-half">★</span><span class="star star-empty">★</span></span><span class="text-caption text-ink-60">星3.5</span></div><div class="flex items-center gap-2"><b class="text-body-m">4.4</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span><span class="text-caption text-ink-60">星4つ</span></div><div class="flex items-center gap-2"><b class="text-body-m">4.8</b><span class="inline-flex tracking-tighter"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-half">★</span></span><span class="text-caption text-ink-60">星4.5</span></div></div></div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" class="sec">
+  <h2 class="h2">予約カレンダー</h2>
+  <p class="lead">日付ごとの空きを、○・△・×・休・問の記号で。色は日曜がSun、土曜がSat。日付は列の中央にそろえます。</p>
+  <div class="box overflow-x-auto">
+    <div class="grid grid-cols-7 gap-1 max-w-[318px]"><div class="h-[63px] py-[3px] rounded-cell border border-line bg-ivory-deep text-center"><span class="block text-caption leading-[15px] text-sun">日</span><span class="block text-body-s leading-5 text-sun">11/29</span><span class="flex h-5 items-center justify-center"><span class="text-body-m font-medium text-ink-60">–</span></span></div><div class="h-[63px] py-[3px] rounded-cell border border-line bg-white text-center"><span class="block text-caption leading-[15px] text-ink-60">月</span><span class="block text-body-s leading-5 text-ink">30</span><span class="flex h-5 items-center justify-center"><i class="block size-4 rounded-full border-[2.5px] border-orange-500"></i></span></div><div class="h-[63px] py-[3px] rounded-cell border border-line bg-white text-center"><span class="block text-caption leading-[15px] text-ink-60">火</span><span class="block text-body-s leading-5 text-ink">12/1</span><span class="flex h-5 items-center justify-center"><i class="block size-4 rounded-full border-[2.5px] border-orange-500"></i></span></div><div class="h-[63px] py-[3px] rounded-cell border border-line bg-white text-center"><span class="block text-caption leading-[15px] text-ink-60">水</span><span class="block text-body-s leading-5 text-ink">2</span><span class="flex h-5 items-center justify-center"><span class="text-body-m font-medium text-orange-500">△</span></span></div><div class="h-[63px] py-[3px] rounded-cell border border-line bg-white text-center"><span class="block text-caption leading-[15px] text-ink-60">木</span><span class="block text-body-s leading-5 text-ink">3</span><span class="flex h-5 items-center justify-center"><i class="block size-4 rounded-full border-[2.5px] border-orange-500"></i></span></div><div class="h-[63px] py-[3px] rounded-cell border border-line bg-white text-center"><span class="block text-caption leading-[15px] text-ink-60">金</span><span class="block text-body-s leading-5 text-ink">4</span><span class="flex h-5 items-center justify-center"><i class="block size-4 rounded-full border-[2.5px] border-orange-500"></i></span></div><div class="h-[63px] py-[3px] rounded-cell border border-line bg-white text-center"><span class="block text-caption leading-[15px] text-sat">土</span><span class="block text-body-s leading-5 text-sat">5</span><span class="flex h-5 items-center justify-center"><span class="text-body-m font-medium text-orange-500">△</span></span></div></div>
+  </div>
+  <h3 class="h3">時間の枠（予約画面）</h3>
+  <div class="grid grid-cols-5 gap-2 max-w-md text-center text-body-m">
+    <div class="h-14 grid place-items-center rounded-cell bg-white border border-line">○</div>
+    <div class="h-14 grid place-items-center rounded-cell bg-line border border-line text-ink-60">×</div>
+    <div class="h-14 grid place-items-center rounded-cell bg-line border border-line text-ink-60">休</div>
+    <div class="h-14 grid place-items-center rounded-cell bg-white border border-line text-ink-60">問</div>
+    <div class="h-14 grid place-items-center rounded-cell bg-green-700 border border-green-700 text-white">○</div>
+  </div>
+  <p class="text-caption text-ink-60 mt-2">空き／満席／休み／問い合わせ／選択中</p>
+  <h3 class="h3 mt-8">週送り（予約画面）</h3>
+  <p class="lead">一覧の週表示は今のまま。予約画面の「日時を選ぶ」で、前後の週に動かせます。今週のときは「前」を無効にします。午前／午後の切り替え（pill）とは違う、つながった角丸の箱にして、役割の違いを見せます。</p>
+  <div class="box flex justify-end max-w-xl text-body-s">
+    <div class="inline-flex h-[34px] items-stretch overflow-hidden rounded-cell border border-line bg-white divide-x divide-line">
+      <span class="inline-flex items-center px-4 opacity-40">‹ 前の一週間</span>
+      <span class="inline-flex w-[124px] items-center justify-center text-ink-60">11/29〜12/8</span>
+      <span class="inline-flex items-center px-4">次の一週間 ›</span>
+    </div>
+  </div>
+</section>
+
+<!-- TABBAR -->
+<section id="tabbar" class="sec">
+  <h2 class="h2">タブバー・PCヘッダー</h2>
+  <p class="lead">SPのタブは3つだけ：探す・予約一覧・マイページ。選択中は、ライムの丸い背景とグリーンの文字。</p>
+  <div class="bg-white rounded-box max-w-sm px-6 py-4 flex justify-between text-center text-caption">
+    <div><span class="inline-grid place-items-center h-9 w-14 rounded-pill bg-lime-500"><svg viewBox="0 0 24 24" class="size-6 fill-current text-ink" aria-hidden="true"><path transform="translate(3.26 3.26)" d="M12.5 11 L11.71 11 L11.43 10.73 C12.41 9.59 13 8.11 13 6.5 C13 2.91 10.09 0 6.5 0 C2.91 0 0 2.91 0 6.5 C0 10.09 2.91 13 6.5 13 C8.11 13 9.59 12.41 10.73 11.43 L11 11.71 L11 12.5 L16 17.49 L17.49 16 L12.5 11 Z M6.5 11 C4.01 11 2 8.99 2 6.5 C2 4.01 4.01 2 6.5 2 C8.99 2 11 4.01 11 6.5 C11 8.99 8.99 11 6.5 11 Z"/></svg></span><br><span class="text-green-700">探す</span></div>
+    <div><span class="inline-grid place-items-center h-9 w-14"><svg viewBox="0 0 24 24" class="size-6 fill-current text-ink-60" aria-hidden="true"><path transform="translate(3 2)" d="M13.53 9.06 L12.47 8 L7.59 12.88 L5.47 10.76 L4.41 11.82 L7.59 15 L13.53 9.06 Z M16 2 L15 2 L15 0 L13 0 L13 2 L5 2 L5 0 L3 0 L3 2 L2 2 C0.89 2 0.01 2.9 0.01 4 L0 18 C0 19.1 0.89 20 2 20 L16 20 C17.1 20 18 19.1 18 18 L18 4 C18 2.9 17.1 2 16 2 Z M16 18 L2 18 L2 8 L16 8 L16 18 Z M16 6 L2 6 L2 4 L16 4 L16 6 Z"/></svg></span><br><span class="text-ink-60">予約一覧</span></div>
+    <div><span class="inline-grid place-items-center h-9 w-14"><svg viewBox="0 0 24 24" class="size-6 fill-current text-ink-60" aria-hidden="true"><path transform="translate(4 4)" d="M8 1.9 C9.16 1.9 10.1 2.84 10.1 4 C10.1 5.16 9.16 6.1 8 6.1 C6.84 6.1 5.9 5.16 5.9 4 C5.9 2.84 6.84 1.9 8 1.9 Z M8 10.9 C10.97 10.9 14.1 12.36 14.1 13 L14.1 14.1 L1.9 14.1 L1.9 13 C1.9 12.36 5.03 10.9 8 10.9 Z M8 0 C5.79 0 4 1.79 4 4 C4 6.21 5.79 8 8 8 C10.21 8 12 6.21 12 4 C12 1.79 10.21 0 8 0 Z M8 9 C5.33 9 0 10.34 0 13 L0 16 L16 16 L16 13 C16 10.34 10.67 9 8 9 Z"/></svg></span><br><span class="text-ink-60">マイページ</span></div>
+  </div>
+  <h3 class="h3 mt-8">PCヘッダー</h3>
+  <p class="lead">右は「探す」と人のアイコン1つ。予約確認・マイページ・ログアウトは、アイコンを押すメニューにまとめます。ログアウトは区切り線の下。</p>
+  <p class="text-caption text-ink-60 mt-4">閉じた状態</p>
+  <div class="bg-white rounded-box px-6 py-4 flex items-center justify-end gap-6 max-w-xl text-body-m">
+    <span class="text-ink-60">探す</span>
+    <span class="inline-grid place-items-center h-10 w-10 rounded-pill bg-white border border-line" aria-label="ユーザーメニュー">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 17c0-3.5 3.2-5.5 7-5.5s7 2 7 5.5"/></svg>
+    </span>
+  </div>
+  <p class="text-caption text-ink-60 mt-4">開いた状態（枠だけ濃く）</p>
+  <div class="bg-white rounded-box px-6 py-4 flex items-center justify-end gap-6 max-w-xl text-body-m">
+    <span class="text-ink-60">探す</span>
+    <span class="inline-grid place-items-center h-10 w-10 rounded-pill bg-white border-2 border-ink" aria-label="ユーザーメニュー">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 17c0-3.5 3.2-5.5 7-5.5s7 2 7 5.5"/></svg>
+    </span>
+  </div>
+  <div class="bg-white rounded-card p-3 w-60 mt-2 ml-auto max-w-xl text-body-s">
+    <div class="px-3 py-3">予約確認</div>
+    <div class="px-3 py-3">マイページ</div>
+    <div class="border-t border-line my-1"></div>
+    <div class="px-3 py-3">ログアウト</div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules" class="sec">
+  <h2 class="h2">余白と配置のルール</h2>
+  <ul class="box grid gap-3 text-body-m list-disc pl-10">
+    <li>上下左右の余白は同じにする（SP 24 ／ PC 40）。</li>
+    <li>数字・アイコン・表のセルは、中央にそろえる。</li>
+    <li>整列：要素は必ず、どこかに合わせる（隣の要素の上端・下端・左端、区切り線、写真の高さ）。数px のずれは作らない。</li>
+    <li>同じ役割のボタンは、同じ高さ・同じ幅・同じ部品にする（例：予約を確定する／内容を修正する）。</li>
+    <li>円グラフの凡例は、ラベルと同じ高さにそろえ、件数は右にそろえる。</li>
+    <li>同じ情報は、SPとPCで同じ順番にする。端末で変えるのは、並べ方と密度だけ。</li>
+    <li>入力できる所だけ枠を付ける。読むだけの情報に、枠を付けない。</li>
+    <li>総合満足度（星）と身体の変化（円グラフ）は、別の指標。算出し合わず、件数もラベルで区別する。</li>
+    <li>評価がない時は、0% や 星0.0 を出さず「ー」。</li>
+    <li>キャッシュバックなど、仕様にない文言を載せない。</li>
+  </ul>
+</section>
+
+<!-- DONT -->
+<section id="dont" class="sec">
+  <h2 class="h2">やってはいけない例</h2>
+  <div class="grid sm:grid-cols-2 gap-6">
+    <div class="box">
+      <p class="text-caption text-sun font-bold">✕ お知らせを緑の帯にする</p>
+      <div class="bg-lime-100 rounded-box p-4 mt-3"><b class="block text-body-m">施術から7日が経ちました</b><span class="text-body-s">その後、身体の調子はいかがですか？</span></div>
+      <p class="text-body-s text-ink-60 mt-2">緑は「良い結果」の色。まだ回答前なのに、良い結果が出たように見える。</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-green-700 font-bold">◯ 中立の背景＋枠線</p>
+      <div class="bg-ivory border border-line rounded-box p-4 mt-3"><b class="block text-body-m">施術から7日が経ちました</b><span class="text-body-s">その後、身体の調子はいかがですか？</span></div>
+      <p class="text-body-s text-ink-60 mt-2">目立たせるのは、下のオレンジのボタンだけ。</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-sun font-bold">✕ 読むだけの情報を入力欄の形にする</p>
+      <div class="rounded-field border border-line bg-white px-5 py-2 mt-3"><span class="block text-caption text-ink-60">お店のアピール</span><span class="block text-body-m font-medium">腰痛・肩こりの施術が得意です</span></div>
+      <p class="text-body-s text-ink-60 mt-2">入力できると勘違いして、タップしてしまう。</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-green-700 font-bold">◯ 枠なしの、少し濃いアイボリーの面で見せる</p>
+      <div class="mt-3 rounded-box bg-ivory-deep p-4"><span class="block text-caption text-ink-60">お店のアピール</span><span class="block text-body-m font-medium mt-1">腰痛・肩こりの施術が得意です</span></div>
+      <p class="text-body-s text-ink-60 mt-2">枠も影もなし。白（入力欄）でも緑（良い結果）でもない。</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-sun font-bold">✕ 星を、好転回答率から算出したように見せる</p>
+      <p class="mt-3 text-body-s"><span class="inline-flex"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span>　<b class="text-body-m">4.4</b>（200件）</p>
+      <p class="text-caption text-ink-60">「良くなった」と回答した割合から算出</p>
+      <p class="text-body-s text-ink-60 mt-2">2つの指標は独立。件数は凡例の件数だけ。</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-green-700 font-bold">◯ ラベルと件数で、別の指標として見せる</p>
+      <p class="mt-3 text-body-s"><span class="inline-flex"><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-full">★</span><span class="star star-empty">★</span></span>　<b class="text-body-m">4.4</b></p>
+      <p class="text-body-s mt-1"><b>身体の変化</b>　95%</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-sun font-bold">✕ 評価がないのに 0% や 星0.0 を出す</p>
+      <p class="mt-3 text-body-s">0%　／　★0.0</p>
+      <p class="text-body-s text-ink-60 mt-2">まだ評価がないだけなのに、低い評価に見える。</p>
+    </div>
+    <div class="box">
+      <p class="text-caption text-green-700 font-bold">◯ 「ー」</p>
+      <p class="mt-3 text-body-s"><b>身体の変化</b>　<span class="text-ink-60">ー</span></p>
+      <p class="text-body-s mt-1"><span class="text-ink-60">ー</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="mt-16 pt-6 border-t border-line text-caption text-ink-60">
+  <p>Fitono Design System v0.1 ／ 写真は生成画像、数値・名称は架空 ／ MIT License</p>
+</footer>
+</main>
+</div>
+</body>
+</html>

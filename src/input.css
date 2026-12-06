@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@source "../docs";
+@source "../examples";
+
+@font-face{font-family:"Zen Maru Gothic";font-weight:400;font-display:swap;src:url(fonts/zen-maru-gothic-latin-400-normal.woff2) format("woff2"),url(fonts/zen-maru-gothic-japanese-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:500;font-display:swap;src:url(fonts/zen-maru-gothic-latin-500-normal.woff2) format("woff2"),url(fonts/zen-maru-gothic-japanese-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(fonts/zen-maru-gothic-latin-700-normal.woff2) format("woff2"),url(fonts/zen-maru-gothic-japanese-700-normal.woff2) format("woff2")}
+
+@layer base{ main [class*="grid"]>*{min-width:0} html{scroll-behavior:smooth} body{font-family:var(--font-sans);background:var(--color-ivory);color:var(--color-ink)} }
+@layer components{
+  .sec{ @apply scroll-mt-8 border-t border-line pt-10 mt-14; }
+  .h2{ @apply text-heading-l font-bold mb-2; }
+  .lead{ @apply text-body-m text-ink-60 mb-6 max-w-2xl; }
+  .h3{ @apply text-heading-m font-bold mt-8 mb-3; }
+  .box{ @apply bg-white border border-line rounded-card p-6; }
+  .code{ @apply bg-ink text-ivory rounded-box p-4 text-body-s overflow-x-auto font-mono whitespace-pre; }
+  .nav-h{ @apply text-caption text-ink-60 mt-5 mb-1 px-3; }
+  .nav-a{ @apply block px-3 py-1.5 rounded-pill text-body-s hover:bg-lime-100; }
+}
+
+/* 星：平均値を 0.5 刻みで切り捨てて表示する（4.8 → 星4.5） */
+.star { color: var(--color-line); }
+.star-full { color: var(--color-star); }
+.star-half { background: linear-gradient(90deg, var(--color-star) 50%, var(--color-line) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }

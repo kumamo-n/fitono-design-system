@@ -1,0 +1,142 @@
+{
+  "$comment": "禁止パターン。type=regex は正規表現で、type=code は scripts/check.mjs の同名の関数で検査する。育てるルール：「AIっぽい」と感じたら、ここに足す。",
+  "version": "0.1.0",
+  "rules": [
+    {
+      "id": "no-pure-black",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "\\btext-black\\b|\\bbg-black\\b",
+      "message": "純黒は使わない",
+      "fix": "text-ink / bg-ink"
+    },
+    {
+      "id": "no-default-shadow",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "\\bshadow-(?!tabbar\\b)[a-z0-9\\[]",
+      "message": "影（ドロップシャドウ）は使わない（例外：SPの下タブバーの shadow-tabbar だけ）",
+      "fix": "影を外す。区別は枠線（border-line）で"
+    },
+    {
+      "id": "no-color-bar",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "\\bborder-[ltrb]-(2|4|8)\\b",
+      "message": "片側だけの太い線（カラーバー）は使わない",
+      "fix": "全周の border border-line"
+    },
+    {
+      "id": "no-default-radius",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "\\brounded(-(sm|md|lg|xl|2xl|3xl))?(?=[\\s\"'])",
+      "message": "標準の角丸は使わない",
+      "fix": "rounded-card(20) / rounded-field(26) / rounded-box(16) / rounded-cell(12) / rounded-pill / rounded-full"
+    },
+    {
+      "id": "no-default-text-size",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "\\btext-(xs|sm|base|lg|xl|2xl|3xl|4xl)\\b|\\btext-\\[\\d+px\\]",
+      "message": "文字サイズは、定義した段階だけ",
+      "fix": "text-caption / body-s / body-m / button / heading-m / heading-l / heading-xl / number-m / number-l"
+    },
+    {
+      "id": "no-arbitrary-color",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "\\b(bg|text|border|from|to|via|ring|fill|stroke)-\\[#[0-9a-fA-F]{3,8}\\]|style=\"[^\"]*#[0-9a-fA-F]{3,8}",
+      "message": "色の直書きは禁止",
+      "fix": "tokens.json の色を、クラス名で使う"
+    },
+    {
+      "id": "no-unlisted-palette",
+      "severity": "error",
+      "type": "code",
+      "message": "tokens.json にない色（Tailwind標準の色）は使わない",
+      "fix": "bg-lime-100 / bg-orange-500 / text-ink-60 など、定義済みの色"
+    },
+    {
+      "id": "no-emoji",
+      "severity": "error",
+      "type": "code",
+      "message": "絵文字をアイコンに使わない",
+      "fix": "24pxのアイコン（SVG）を、中央にそろえて置く"
+    },
+    {
+      "id": "no-cashback",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "キャッシュバック|cashback|ポイント還元",
+      "message": "仕様にない文言は載せない（キャッシュバックは非表示）",
+      "fix": "削除する"
+    },
+    {
+      "id": "readonly-not-input-shaped",
+      "severity": "error",
+      "type": "code",
+      "message": "入力できない情報を、入力欄の形（白い丸い枠）にしない",
+      "fix": "枠なしの『ラベル（text-caption text-ink-60）＋値（text-body-m font-medium）』。区切りは border-b border-line"
+    },
+    {
+      "id": "green-is-result-only",
+      "severity": "warn",
+      "type": "code",
+      "message": "bg-lime-100 は、タグ・選択済みの行・結果を示す物だけ。お知らせの帯に使わない",
+      "fix": "bg-ivory border border-line"
+    },
+    {
+      "id": "worse-not-red",
+      "severity": "warn",
+      "type": "regex",
+      "pattern": "悪化[^<]{0,60}(text|bg)-(sun|red)",
+      "message": "『悪化した』を赤にしない",
+      "fix": "bg-chart-worse（グレーベージュ）"
+    },
+    {
+      "id": "equal-padding",
+      "severity": "warn",
+      "type": "code",
+      "message": "上下・左右の余白が不揃い（pt≠pb、pl≠pr）",
+      "fix": "同じ値にそろえる（SP画面 24、PC画面 40、カード 20、箱 16、行 12）"
+    },
+    {
+      "id": "one-primary-per-screen",
+      "severity": "warn",
+      "type": "code",
+      "message": "オレンジの主ボタンは、1画面に1つ（1ファイルに複数画面がある時は data-screen で区切る）",
+      "fix": "他はSecondaryにする"
+    },
+    {
+      "id": "no-star-from-recovery",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "良くなった」?と回答した割合から算出|好転回答率から[^<]{0,10}(星|算出)|星[^<]{0,20}好転[^<]{0,10}算出",
+      "message": "星評価を、好転回答率から算出しない（2つの指標は独立）",
+      "fix": "星の近くに、身体の変化に基づく説明を書かない。星は『総合満足度』のラベルだけ"
+    },
+    {
+      "id": "no-zero-rating",
+      "severity": "error",
+      "type": "regex",
+      "pattern": "(?<![\\d.])0(?:\\.0)?%|(?<![\\d.])0\\.0(?![\\d])|(?<![\\d.])0件",
+      "message": "評価がない時に 0% / 星0.0 / 0件 を出さない",
+      "fix": "「ー」と書く（星も円グラフも出さない）"
+    },
+    {
+      "id": "chart-needs-note",
+      "severity": "error",
+      "type": "code",
+      "message": "詳細・PCの円グラフ（data-chart=\"detail\"）には、自己申告の注記を付ける",
+      "fix": "利用者の自己申告に基づく評価です。医学的な改善確率ではありません。"
+    },
+    {
+      "id": "satisfaction-secondary",
+      "severity": "warn",
+      "type": "code",
+      "message": "総合満足度（星）は補助的な指標。大きな数字（text-number-l）で見せない",
+      "fix": "text-body-m font-bold まで"
+    }
+  ]
+}

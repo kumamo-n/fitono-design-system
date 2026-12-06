@@ -1,0 +1,44 @@
+/* 自動生成: scripts/build-tokens.mjs ／ 直接編集しない（tokens.json を編集） */
+@theme {
+  --font-sans: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+
+  /* Color */
+  --color-ivory: #FAFAF3;
+  --color-ivory-deep: #F1F2E3;
+  --color-white: #FFFFFF;
+  --color-ink: #263125;
+  --color-ink-60: #6B7468;
+  --color-line: #E3E6D6;
+  --color-lime-100: #EEF7D3;
+  --color-lime-500: #CDEB7D;
+  --color-green-700: #5E9E1A;
+  --color-orange-300: #FFB477;
+  --color-orange-500: #F58A2E;
+  --color-star: #F2B21E;
+  --color-sun: #E0453A;
+  --color-sat: #3A7BD5;
+  --color-chart-better: #A8D94E;
+  --color-chart-same: #819F42;
+  --color-chart-worse: #B8B2A7;
+
+  /* Type */
+  --text-heading-xl: 28px; --text-heading-xl--line-height: 1.3;
+  --text-heading-l: 22px; --text-heading-l--line-height: 1.3;
+  --text-heading-m: 18px; --text-heading-m--line-height: 1.4;
+  --text-body-m: 15px; --text-body-m--line-height: 1.5;
+  --text-body-s: 13px; --text-body-s--line-height: 1.5;
+  --text-caption: 11px; --text-caption--line-height: 1.4;
+  --text-number-l: 36px; --text-number-l--line-height: 1.1;
+  --text-number-m: 24px; --text-number-m--line-height: 1.1;
+  --text-button: 16px; --text-button--line-height: 1.2;
+
+  /* Radius */
+  --radius-card: 20px;
+  --radius-field: 12px;
+  --radius-box: 16px;
+  --radius-cell: 12px;
+  --radius-pill: 9999px;
+
+  /* Shadow（SPの下タブバーだけ） */
+  --shadow-tabbar: 0 -3px 10px rgba(38, 49, 37, 0.10);
+}
