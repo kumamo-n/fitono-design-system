@@ -21,7 +21,7 @@
 | 読むだけの情報 | 枠なし。`text-caption text-ink-60`（ラベル）＋`text-body-m font-medium`（値） |
 | 選択済み | `bg-lime-100 border-2 border-green-700` |
 | レビューの総合点（詳細だけ・星マークなし） | リング（点数に比例した弧。SVG・`stroke-green-700`、下地 `stroke-line`、中央に `4.4`＋`/5`）＋ラベル「レビューの総合点」＋内訳（接客・料金・施設・施術）。一覧には出さない。ない時は弧なしのリング＋「ー」（`rating.md`） |
-| 称号（一覧は写真の左上・詳細は店名の横） | `h-7 px-2.5 inline-flex items-center gap-1 rounded-pill`＋葉のSVG＋「三葉 2026」。三葉は `bg-gold-100 text-gold-700`（ゴールドは三葉だけ）、二葉・一葉は `bg-lime-100 text-green-700`。詳細は右に `?`（説明シート）。点数は出さない（`badge.md`） |
+| 称号（一覧は写真の左上・詳細は店名の横） | **文言なし。葉のアイコンだけ**（三葉＝3枚・ゴールド `fill-gold`、二葉＝2枚、一葉＝1枚・`fill-green-700`）。一覧は `grid size-8 place-items-center rounded-full bg-white` の中に 22px、詳細は 28px。詳細は右に `?`（説明シート）。点数は出さない（`badge.md`） |
 | 評価がない | 「ー」。0% も 星0.0 も出さない |
 | 余白 | SP画面 24 / PC画面 40 / カード 20 / 箱 16 / 行 12。**上下左右は同じ値** |
 
